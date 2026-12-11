@@ -565,50 +565,161 @@
         /*  APPEND VALUE */
 
         function appendValue(value) {
-            if (display.value === 'Error') {
-                display.value = '';
-                isEvaluated = false;
-            }
 
-            if (isEvaluated) {
-                if (
-                    /^[0-9.]$/.test(value) ||
-                    value === '00'
-                ) {
-                    display.value = '';
-                }
-                isEvaluated = false;
-            }
+    if (display.value === 'Error') {
+        display.value = '';
+        isEvaluated = false;
+    }
 
+    /* Result দেখানোর পর */
 
-            const start =
-                display.selectionStart ??
-                display.value.length;
+    if (isEvaluated) {
 
-            const end =
-                display.selectionEnd ??
-                display.value.length;
+        if (
+            /^[0-9.]$/.test(value) ||
+            value === '00'
+        ) {
+            display.value = '';
+        }
 
-            const before =
-                display.value.slice(0, start);
+        isEvaluated = false;
+    }
 
-            const after =
-                display.value.slice(end);
+    const operators = ['+', '-', '*', '/'];
+
+    const currentText = display.value;
+
+    /* Operator handling */
+
+    if (operators.includes(value)) {
+
+        /* খালি ডিসপ্লেতে শুধুমাত্র - বসবে */
+
+        if (
+            currentText === '' &&
+            value !== '-'
+        ) {
+            return;
+        }
+
+        const lastChar =
+            currentText.slice(-1);
+
+        /* আগের অপারেটর রিপ্লেস */
+
+        if (
+            operators.includes(lastChar)
+        ) {
 
             display.value =
-                before + value + after;
+                currentText.slice(0, -1) +
+                value;
 
-            const newPosition =
-                start + value.length;
             display.focus();
-           display.setSelectionRange(
-                newPosition,
-                newPosition
+
+            display.setSelectionRange(
+                display.value.length,
+                display.value.length
             );
 
             scrollDisplayToCursor();
-            mrcClickCount = 0;
+
+            return;
         }
+    }
+
+    /* Decimal handling */
+
+    if (value === '.') {
+
+        const matches =
+            currentText.match(
+                /[^+\-*/]+$/g
+            );
+
+        const currentNumber =
+            matches ?
+            matches[0] :
+            '';
+
+        /* একই সংখ্যায় দ্বিতীয় ডট নিষিদ্ধ */
+
+        if (
+            currentNumber.includes('.')
+        ) {
+            return;
+        }
+
+        /* + এর পরে . দিলে 0. */
+
+        const lastChar =
+            currentText.slice(-1);
+
+        if (
+            currentText === '' ||
+            operators.includes(lastChar)
+        ) {
+
+            display.value += '0.';
+
+            display.focus();
+
+            display.setSelectionRange(
+                display.value.length,
+                display.value.length
+            );
+
+            scrollDisplayToCursor();
+
+            return;
+        }
+    }
+
+    /* 00 handling */
+
+    if (
+        value === '00' &&
+        currentText === ''
+    ) {
+
+        display.value = '0';
+        return;
+    }
+
+    /* Normal append */
+
+    const start =
+        display.selectionStart ??
+        display.value.length;
+
+    const end =
+        display.selectionEnd ??
+        display.value.length;
+
+    const before =
+        display.value.slice(0, start);
+
+    const after =
+        display.value.slice(end);
+
+    display.value =
+        before + value + after;
+
+    const newPosition =
+        start + value.length;
+
+    display.focus();
+
+    display.setSelectionRange(
+        newPosition,
+        newPosition
+    );
+
+    scrollDisplayToCursor();
+
+    mrcClickCount = 0;
+}
+
 
 
         /* =========================
