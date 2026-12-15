@@ -9,69 +9,113 @@
   <script src="script.js" defer></script>
 </head>
 <body>
-  <main class="calculator" aria-label="Scientific calculator">
-    <header class="topbar">
-      <div>
-        <p class="eyebrow">PRECISION, SIMPLIFIED</p>
-        <h1>Calculator</h1>
-      </div>
-      <button class="mode-button" id="angle-mode" type="button" aria-label="Switch angle mode">DEG</button>
-    </header>
+  <body>
 
-    <section class="display" aria-label="Calculator display">
-      <label class="sr-only" for="expression">Expression</label>
-      <input id="expression" type="text" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="0" aria-describedby="result">
-      <output id="result" aria-live="polite">Ready</output>
-    </section>
+ <main class="calculator" aria-label="Scientific Calculator">
+  <section class="display-area">
+    <div id="expression" aria-live="polite"></div>
+    <div id="result" aria-live="polite">0</div>
+    <div class="top-tools">
+      <button class="tool" id="historyBtn" aria-label="History" title="History">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 11a9 9 0 1 1 2.2 6"/>
+          <path d="M3 5v6h6"/>
+          <path d="M12 6v6l4 2"/>
+        </svg>
+      </button>
+      <button class="tool" id="calcBtn" aria-label="Clear" title="Clear">
+        <svg viewBox="0 0 24 24">
+          <rect x="4" y="2.5" width="16" height="19" rx="2"/>
+          <path d="M8 7h2m-1-1v2m5-1h3M8 12h2m-1-1v2m5-1h3M8 17h2m4 0h3"/>
+        </svg>
+      </button>
+      <button class="tool" id="backspaceBtn" aria-label="Backspace" title="Backspace">
+        <svg viewBox="0 0 24 24">
+          <path d="M9 5H20a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H9l-6-7z"/>
+          <path d="m12 9 6 6m0-6-6 6"/>
+        </svg>
+      </button>
+    </div>
+  </section>
 
-    <section class="keypad" aria-label="Calculator keys">
-      <button class="key utility" data-action="clear">AC</button>
-      <button class="key utility" data-action="delete" aria-label="Delete last character">DEL</button>
-      <button class="key function" data-value="(">(</button>
-      <button class="key function" data-value=")">)</button>
-      <button class="key operator" data-value="/">÷</button>
+  <div class="separator"></div>
 
-      <button class="key function" data-value="sin(">sin</button>
-      <button class="key function" data-value="cos(">cos</button>
-      <button class="key function" data-value="tan(">tan</button>
-      <button class="key function" data-value="sqrt(">√</button>
-      <button class="key operator" data-value="*">×</button>
+  <section class="keys" aria-label="Calculator keys">
 
-      <button class="key function" data-value="asin(">sin⁻¹</button>
-      <button class="key function" data-value="acos(">cos⁻¹</button>
-      <button class="key function" data-value="atan(">tan⁻¹</button>
-      <button class="key function" data-value="^2">x²</button>
-      <button class="key operator" data-value="-">−</button>
+    <button class="key small action" data-action="second">2nd</button>
+    <button class="key" data-action="brackets">()</button>
+    <button class="key small" data-insert="10^(">10ˣ</button>
+    <button class="key" data-insert="π">π</button>
 
-      <button class="key function" data-value="log(">log</button>
-      <button class="key function" data-value="ln(">ln</button>
-      <button class="key function" data-value="^">xʸ</button>
-      <button class="key function" data-value="!">n!</button>
-      <button class="key operator" data-value="+">+</button>
+    <button class="key" data-action="reciprocal">1/x</button>
+    <button class="key" data-action="square">x²</button>
+    <button class="key" data-action="cube">x³</button>
 
-      <button class="key function" data-value="π">π</button>
-      <button class="key function" data-value="e">e</button>
-      <button class="key" data-value="7">7</button>
-      <button class="key" data-value="8">8</button>
-      <button class="key" data-value="9">9</button>
+    <!-- ✅ FIX: শুধু ^ রাখা হলো, bracket বাদ -->
+    <button class="key" data-insert="^">xʸ</button>
 
-      <button class="key function" data-value="%">mod</button>
-      <button class="key function" data-value="Ans">Ans</button>
-      <button class="key" data-value="4">4</button>
-      <button class="key" data-value="5">5</button>
-      <button class="key" data-value="6">6</button>
+    <button class="key" data-insert="!">x!</button>
 
-      <button class="key function" data-value="abs(">|x|</button>
-      <button class="key function" data-value="(-">±</button>
-      <button class="key" data-value="1">1</button>
-      <button class="key" data-value="2">2</button>
-      <button class="key" data-value="3">3</button>
+    <!-- ✅ FIX: sqrt( এর বদলে শুধু √ -->
+    <button class="key" data-insert="√">√</button>
 
-      <button class="key function" data-value="0">0</button>
-      <button class="key" data-value=".">.</button>
-      <button class="key equals" data-action="calculate">=</button>
-    </section>
-    <p class="hint">Type with your keyboard · Enter to calculate · Esc to clear</p>
-  </main>
+    <button class="key" data-action="nthroot">ⁿ√x</button>
+    <button class="key" data-insert="log(">lg</button>
+
+    <button class="key" data-insert="sin(">sin</button>
+    <button class="key" data-insert="cos(">cos</button>
+    <button class="key" data-insert="tan(">tan</button>
+    <button class="key" data-insert="ln(">ln</button>
+
+    <button class="key" data-insert="sinh(">sinh</button>
+    <button class="key" data-insert="cosh(">cosh</button>
+    <button class="key" data-insert="tanh(">tanh</button>
+    <button class="key" data-insert="exp(">eˣ</button>
+
+    <button class="key small" data-action="angle">Deg</button>
+    <button class="key" data-insert="e">e</button>
+    <button class="key small" data-action="ee">EE</button>
+    <button class="key small" data-action="random">Rand</button>
+
+    <button class="key small" data-action="mc">mc</button>
+    <button class="key small" data-action="mplus">m+</button>
+    <button class="key small" data-action="mminus">m−</button>
+    <button class="key small" data-action="mr">mr</button>
+
+    <button class="key small action" data-action="clear">AC</button>
+    <button class="key action" data-action="sign">+/−</button>
+    <button class="key operator" data-insert="%">%</button>
+    <button class="key operator" data-insert="/">÷</button>
+
+    <button class="key" data-insert="7">7</button>
+    <button class="key" data-insert="8">8</button>
+    <button class="key" data-insert="9">9</button>
+    <button class="key operator" data-insert="*">×</button>
+
+    <button class="key" data-insert="4">4</button>
+    <button class="key" data-insert="5">5</button>
+    <button class="key" data-insert="6">6</button>
+    <button class="key operator" data-insert="-">−</button>
+
+    <button class="key" data-insert="1">1</button>
+    <button class="key" data-insert="2">2</button>
+    <button class="key" data-insert="3">3</button>
+    <button class="key operator" data-insert="+">+</button>
+
+    <button class="key" data-insert="ans">Ans</button>
+    <button class="key" data-insert="0">0</button>
+    <button class="key" data-insert=".">.</button>
+    <button class="key equal" data-action="equals">=</button>
+
+  </section>
+</main>
+
+<div id="history">
+  <div class="history-header">
+    <span>History</span>
+    <button class="close-history" id="closeHistoryBtn">&times;</button>
+  </div>
+  <div class="history-list" id="historyList"></div>
+</div>
 </body>
 </html>
