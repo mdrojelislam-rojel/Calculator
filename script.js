@@ -39,11 +39,9 @@
 
     const input = source.replace(/π/g, 'pi');
 
-    // ✅ FIX: tokenizer-এ √ এবং ∛ যোগ করা হলো
     const tokens = input.match(
-      /(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?|[a-zA-Z]+|[()+\-*/^!,%√∛]/g
+/(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?|[a-zA-Z]+|[(),+\-*/^!,%√∛]/g
     ) || [];
-
     const cleaned = input.replace(/\s/g, '');
     if (tokens.join('') !== cleaned)
       throw Error('Invalid input');
@@ -84,8 +82,8 @@
         (/^(?:\d|\.)/.test(token) ||
          /^[a-zA-Z]+$/.test(token) ||
          token === '(' ||
-         token === '√' ||   // ✅ FIX
-         token === '∛');    // ✅ FIX
+         token === '√' || 
+         token === '∛');   
     }
 
     function parseExpression(minPrec = 0) {
@@ -143,7 +141,6 @@
       if (token === '+') return parseExpression(25);
       if (token === '-') return -parseExpression(25);
 
-      // ✅ FIX: √ এবং ∛ কে prefix operator হিসেবে handle করা
       if (token === '√') return Math.sqrt(parseExpression(25));
       if (token === '∛') return Math.cbrt(parseExpression(25));
 
@@ -200,7 +197,7 @@
   const original = expression;
   const value = evaluate(expression);
   const answer = format(value);
-  lastAnswer = value;                       // ✅ NEW — উত্তর সংরক্ষণ
+  lastAnswer = value;
 
   historyItems.unshift(original + ' = ' + answer);
       historyItems = historyItems.slice(0, 30);
@@ -254,15 +251,16 @@
     show();
   }
 
-  // ✅ FIX: Implicit multiplication লজিক সম্পূর্ণ নতুন করে লেখা হলো
     function startsValue(v) {
-      return v === 'π' || v === 'e' || v === 'ans'
-        v.startsWith('(') ||
-        v.startsWith('√') ||
-        v.startsWith('∛') ||
-        /^[\d.]/.test(v) ||
-        /^[a-z]+\(/.test(v);
+      return v === 'π' ||
+             v === 'ans' ||
+             v.startsWith('(') ||
+             v.startsWith('√') ||
+             v.startsWith('∛') ||
+             /^[\d.]/.test(v) ||
+             /^[a-z]+\(/.test(v);
     }
+
   function insert(value) {
     if (resultEl.textContent === 'Error') clear();
 
@@ -275,7 +273,6 @@
       }
     }
 
-    // ✅ FIX: শুধু value-এর জন্য implicit * যোগ হবে, operator-এর আগে নয়
     if (startsValue(value) && /[\dπe)]$/.test(expression)) {
       expression += '*';
     }
@@ -320,7 +317,6 @@
     document.querySelector('[data-action="cube"]').textContent =
       secondMode ? 'x⁴' : 'x³';
 
-    // ✅ FIX: sqrt( → √
     document.querySelector('[data-insert="√"]').textContent =
       secondMode ? '∛' : '√';
   }
@@ -421,8 +417,9 @@
         break;
 
       case 'ee':
-        insert('e');
+        insert('*10^');
         break;
+
     }
   }
 
@@ -440,7 +437,6 @@
         if (value === 'sin(') value = 'asin(';
         else if (value === 'cos(') value = 'acos(';
         else if (value === 'tan(') value = 'atan(';
-        // ✅ FIX: sqrt( → √
         else if (value === '√') value = '∛';
       }
 
