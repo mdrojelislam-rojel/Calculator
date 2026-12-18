@@ -32,15 +32,53 @@
     for (let i = 2; i <= n; i++) r *= i;
     return r;
   }
+  function permutation(n, r) {
+  if (!Number.isInteger(n) ||
+      !Number.isInteger(r) ||
+      n < 0 || r < 0 || r > n) {
+    throw Error('Math error');
+  }
+
+  let result = 1;
+
+  for (let i = 0; i < r; i++) {
+    result *= n - i;
+  }
+
+  if (!Number.isFinite(result)) throw Error('Math error');
+
+  return result;
+}
+
+function combination(n, r) {
+  if (!Number.isInteger(n) ||
+      !Number.isInteger(r) ||
+      n < 0 || r < 0 || r > n) {
+    throw Error('Math error');
+  }
+  r = Math.min(r, n - r);
+
+  let result = 1;
+  for (let i = 1; i <= r; i++) {
+    result = result * (n - i + 1) / i;
+  }
+  if (!Number.isFinite(result)) throw Error('Math error');
+  return Math.round(result);
+}
 
   // Safe mathematical expression parser
   function evaluate(source) {
     if (!source.trim()) return 0;
 
-    const input = source.replace(/π/g, 'pi');
+    // Keep display-friendly operators, but parse their keyboard equivalents
+    // using one canonical representation.
+    const input = source
+      .replace(/π/g, 'pi')
+      .replace(/×/g, '*')
+      .replace(/÷/g, '/');
 
     const tokens = input.match(
-/(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?|[a-zA-Z]+|[(),+\-*/^!,%√∛]/g
+      /(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?|[a-zA-Z]+|[(),+\-*/^!,%√∛]/g
     ) || [];
     const cleaned = input.replace(/\s/g, '');
     if (tokens.join('') !== cleaned)
@@ -51,8 +89,16 @@
     const functions = {
       sqrt: Math.sqrt,
       cbrt: Math.cbrt,
-      log: Math.log10,
-      ln: Math.log,
+      log: x => {
+        if (x <= 0)
+          throw Error('Math error');
+        return Math.log10(x);
+      },
+      ln: x => {
+        if (x <= 0)
+          throw Error('Math error');
+        return Math.log(x);
+      },
       abs: Math.abs,
       exp: Math.exp,
       sinh: Math.sinh,
@@ -61,10 +107,31 @@
       pow: Math.pow,
       sin: x => Math.sin(x * (degreeMode ? Math.PI / 180 : 1)),
       cos: x => Math.cos(x * (degreeMode ? Math.PI / 180 : 1)),
-      tan: x => Math.tan(x * (degreeMode ? Math.PI / 180 : 1)),
-      asin: x => Math.asin(x) * (degreeMode ? 180 / Math.PI : 1),
-      acos: x => Math.acos(x) * (degreeMode ? 180 / Math.PI : 1),
-      atan: x => Math.atan(x) * (degreeMode ? 180 / Math.PI : 1)
+      tan: x => {
+        const angle =
+          degreeMode
+            ? x * Math.PI / 180
+            : x;
+        const c = Math.cos(angle);
+        if (Math.abs(c) < 1e-12)
+          throw Error('Math error');
+        return Math.tan(angle);
+      },
+      asin: x => {
+        if (x < -1 || x > 1)
+          throw Error('Math error');
+        return Math.asin(x) *
+          (degreeMode ? 180 / Math.PI : 1);
+      },
+      acos: x => {
+        if (x < -1 || x > 1)
+          throw Error('Math error');
+        return Math.acos(x) *
+          (degreeMode ? 180 / Math.PI : 1);
+      },
+      atan: x => {
+        return Math.atan(x) * (degreeMode ? 180 / Math.PI : 1);
+      }
     };
 
     const constants = {
@@ -78,17 +145,17 @@
     }
 
     function primaryStart(token) {
+      if (token === 'nPr' || token === 'nCr') return false;
       return token !== undefined &&
         (/^(?:\d|\.)/.test(token) ||
          /^[a-zA-Z]+$/.test(token) ||
          token === '(' ||
          token === '√' || 
-         token === '∛');   
+         token === '∛');
     }
 
     function parseExpression(minPrec = 0) {
       let left = parsePrefix();
-
       while (pos < tokens.length) {
         const op = peek();
 
@@ -103,17 +170,29 @@
         let implicit = false;
 
         if (op === '+' || op === '-') prec = 10;
-        else if (op === '*' || op === '/') prec = 20;
+        else if (
+          op === '*' ||
+          op === '/' ||
+          op === 'nPr' ||
+          op === 'nCr'
+        ) prec = 20;
         else if (op === '^') {
           prec = 30;
           rightAssoc = true;
-        } else if (primaryStart(op)) {
+        } else if (op === 'nPr') {
+          left = permutation(left, right);
+        }
+
+        else if (op === 'nCr') {
+          left = combination(left, right);
+        }
+        else if (primaryStart(op)) {
           prec = 20;
           implicit = true;
         } else {
           break;
         }
-
+        
         if (prec < minPrec) break;
 
         if (!implicit) pos++;
@@ -125,11 +204,18 @@
         if (op === '+') left += right;
         else if (op === '-') left -= right;
         else if (op === '*') left *= right;
-        else if (op === '/') left /= right;
-        else if (op === '^') left = Math.pow(left, right);
+        else if (op === '/') {
+          if (right === 0)
+            throw Error('Division by zero');
+          left /= right;
+        }
+        else if (op === '^') {
+          if (left === 0 && right === 0)
+            throw Error('Math error');
+          left = Math.pow(left, right);
+        }
         else left *= right;
       }
-
       return left;
     }
 
@@ -137,13 +223,17 @@
       const token = tokens[pos++];
 
       if (token === undefined) throw Error('Incomplete expression');
-
       if (token === '+') return parseExpression(25);
       if (token === '-') return -parseExpression(25);
-
-      if (token === '√') return Math.sqrt(parseExpression(25));
-      if (token === '∛') return Math.cbrt(parseExpression(25));
-
+      if (token === '√') {
+          const x = parseExpression(25);
+          if (x < 0)
+            throw Error('Math error');
+          return Math.sqrt(x);
+        }
+      if (token === '∛') {
+          return Math.cbrt(parseExpression(25));
+        }
       if (token === '(') {
         const value = parseExpression();
         if (tokens[pos++] !== ')') throw Error('Missing bracket');
@@ -265,7 +355,7 @@
     if (resultEl.textContent === 'Error') clear();
 
     if (justCalculated) {
-      if (/^[+\-*/^%!]$/.test(value)) {
+      if (/^[+\-*×÷^%!]$/.test(value)) {
         justCalculated = false;
       } else {
         expression = '';
@@ -273,7 +363,7 @@
       }
     }
 
-    if (startsValue(value) && /[\dπe)]$/.test(expression)) {
+    if (startsValue(value) && !/^[\d.]$/.test(value) && /[\dπe)]$/.test(expression)) {
       expression += '*';
     }
 
@@ -319,6 +409,9 @@
 
     document.querySelector('[data-insert="√"]').textContent =
       secondMode ? '∛' : '√';
+    
+    document.querySelector('[data-action="permutation"]').textContent =
+      secondMode ? 'nCr' : 'nPr';
   }
 
   function doAction(action) {
@@ -338,7 +431,7 @@
         const last = expression.slice(-1);
 
         const canClose =
-          opens > closes && /[\dπe)!%]$/.test(last);
+          opens > closes && /[\dπes)!%]$/.test(last);
 
         insert(canClose ? ')' : '(');
         break;
@@ -360,8 +453,10 @@
         break;
 
       case 'reciprocal':
-        wrapExpression('-1');
-        break;
+      if (!expression) return;
+      expression = '1/(' + expression + ')';
+      calculate();
+      break;
 
       case 'square':
         wrapExpression(secondMode ? '3' : '2');
@@ -370,7 +465,6 @@
       case 'cube':
         wrapExpression(secondMode ? '4' : '3');
         break;
-
       case 'nthroot':
         if (expression) {
           expression = '(' + expression + ')^(1/';
@@ -382,11 +476,10 @@
       case 'sign':
         if (!expression) {
           expression = '-';
+        } else if (expression.startsWith('-(') && expression.endsWith(')')) {
+          expression = expression.slice(2, -1);
         } else {
-          expression = expression.startsWith('-(') &&
-            expression.endsWith(')')
-            ? expression.slice(2, -1)
-            : '-(' + expression + ')';
+          expression = '-(' + expression + ')';
         }
         justCalculated = false;
         show();
@@ -420,6 +513,9 @@
         insert('*10^');
         break;
 
+      case 'permutation':
+        insert(secondMode ? 'nCr' : 'nPr');
+        break;
     }
   }
 
