@@ -8,9 +8,8 @@
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
-<body>
-  <body>
 
+<body>
  <main class="calculator" aria-label="Scientific Calculator">
   <section class="display-area">
     <div id="expression" aria-live="polite"></div>
@@ -37,11 +36,10 @@
       </button>
     </div>
   </section>
-
+   
   <div class="separator"></div>
-
   <section class="keys" aria-label="Calculator keys">
-
+    
     <button class="key small action" data-action="second">2nd</button>
     <button class="key" data-action="brackets">()</button>
     <button class="key small" data-insert="10^(">10ˣ</button>
@@ -50,17 +48,12 @@
     <button class="key" data-action="reciprocal">1/x</button>
     <button class="key" data-action="square">x²</button>
     <button class="key" data-action="cube">x³</button>
-
-    <!-- ✅ FIX: শুধু ^ রাখা হলো, bracket বাদ -->
     <button class="key" data-insert="^">xʸ</button>
 
     <button class="key" data-insert="!">x!</button>
-
-    <!-- ✅ FIX: sqrt( এর বদলে শুধু √ -->
     <button class="key" data-insert="√">√</button>
-
     <button class="key" data-action="nthroot">ⁿ√x</button>
-    <button class="key" data-insert="log(">lg</button>
+    <button class="key" data-insert="log(">log</button>
 
     <button class="key" data-insert="sin(">sin</button>
     <button class="key" data-insert="cos(">cos</button>
@@ -73,7 +66,7 @@
     <button class="key" data-insert="exp(">eˣ</button>
 
     <button class="key small" data-action="angle">Deg</button>
-    <button class="key" data-insert="e">e</button>
+    <button class="key" data-insert="permutation">nPr</button>
     <button class="key small" data-action="ee">EE</button>
     <button class="key small" data-action="random">Rand</button>
 
@@ -85,12 +78,12 @@
     <button class="key small action" data-action="clear">AC</button>
     <button class="key action" data-action="sign">+/−</button>
     <button class="key operator" data-insert="%">%</button>
-    <button class="key operator" data-insert="/">÷</button>
+    <button class="key operator" data-insert="÷">÷</button>
 
     <button class="key" data-insert="7">7</button>
     <button class="key" data-insert="8">8</button>
     <button class="key" data-insert="9">9</button>
-    <button class="key operator" data-insert="*">×</button>
+    <button class="key operator" data-insert="×">×</button>
 
     <button class="key" data-insert="4">4</button>
     <button class="key" data-insert="5">5</button>
@@ -106,10 +99,8 @@
     <button class="key" data-insert="0">0</button>
     <button class="key" data-insert=".">.</button>
     <button class="key equal" data-action="equals">=</button>
-
   </section>
 </main>
-
 <div id="history">
   <div class="history-header">
     <span>History</span>
