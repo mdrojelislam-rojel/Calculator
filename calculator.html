@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> Calculator</title>
+    <title>Pipilika Calculator V3.3</title>
 
     <style>
         * {
@@ -18,176 +18,324 @@
             justify-content: center;
             align-items: center;
             min-height: 100vh;
-            background: #121212;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            padding: 15px;
-            gap: 15px;
-        }
-
-        /*  HEADER */
-
-        .calculator-header {
-            width: 100%;
-            max-width: 420px;
-            background: #000075;
+            background: #0b0c0e;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            padding: 70px 15px 20px;
             color: #ffffff;
-            padding: 20px 18px;
-            border-radius: 12px;
-            text-align: center;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
         }
 
-        .calculator-header h1 {
-            font-size: 1.8rem;
-            font-weight: 700;
-            letter-spacing: 0.3px;
-        }
-
-        .calculator-header p {
-            margin-top: 5px;
-            font-size: 0.9rem;
-            opacity: 0.9;
-        }
-
-        /*  CALCULATOR */
-
-        .calculator {
-            width: 100%;
-            max-width: 420px;
-            background: #1e1e1e;
-            padding: 20px;
-            border-radius: 24px;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
-        }
-
-        /* TOP BAR */
-
-        .top-bar {
+        /* Header */
+        .header {
+            background: transparent;
+            color: #fff;
+            height: 60px;
             display: flex;
-            justify-content: flex-end;
             align-items: center;
-            margin-bottom: 12px;
+            justify-content: space-between;
+            padding: 0 20px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
         }
 
-        .history-toggle-btn {
-            background: #2d2d2d;
-            color: #ff9f0a;
-            border: 1px solid #ff9f0a;
-            padding: 9px 14px;
-            border-radius: 12px;
-            font-size: 0.9rem;
-            font-weight: bold;
+        .logo {
+            font-size: 20px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            color: #e2e8f0;
+        }
+
+        .menu-btn {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 26px;
             cursor: pointer;
+            min-height: auto;
+            padding: 5px 10px;
+            box-shadow: none;
         }
 
-        .history-toggle-btn:active {
-            transform: scale(0.95);
+        .menu-btn:active {
+            transform: scale(0.92);
         }
 
-        /*  DISPLAY */
+        /* Side Menu */
+        .side-menu {
+            position: fixed;
+            top: 0;
+            right: -280px;
+            width: 280px;
+            height: 100vh;
+            background: #17191d;
+            border-left: 1px solid #262930;
+            box-shadow: -5px 0 20px rgba(0, 0, 0, 0.6);
+            transition: 0.3s ease;
+            z-index: 1100;
+            padding-top: 65px;
+        }
 
+        .side-menu.active {
+            right: 0;
+        }
+
+        .side-menu ul {
+            list-style: none;
+        }
+
+        .side-menu ul li a {
+            display: block;
+            padding: 15px 24px;
+            text-decoration: none;
+            color: #e2e8f0;
+            border-bottom: 1px solid #23262d;
+            font-size: 17px;
+            transition: 0.2s;
+        }
+
+        .side-menu ul li a:hover {
+            background: #1c3b20;
+            color: #4ade80;
+        }
+
+        .side-menu .close-btn {
+            position: absolute;
+            top: 14px;
+            right: 18px;
+            font-size: 28px;
+            cursor: pointer;
+            color: #a0aec0;
+            background: none;
+            border: none;
+            box-shadow: none;
+        }
+
+        /* Overlay */
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.3s;
+            z-index: 1050;
+        }
+
+        .overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* CALCULATOR CONTAINER */
+        .calculator{
+            width:100%;
+            max-width:390px;
+            background:#111320;
+            padding:24px;
+            border-radius:35px;
+            border:2px solid #0a0a0a;
+            box-shadow:
+                0 0 35px rgba(0,255,120,.15),
+                0 20px 60px rgba(0,0,0,.8);
+        }
+
+        /* DISPLAY AREA */
         .display-container {
             position: relative;
-            margin-bottom: 20px;
+            margin-bottom: 10px;
+            padding-top: 24px;
         }
 
         #memory-indicator {
             position: absolute;
-            left: 15px;
-            top: 10px;
-            color: #ff9f0a;
-            font-size: 0.9rem;
-            font-weight: bold;
+            left: 8px;
+            top: 4px;
+            color: #22c55e;
+            background: rgba(34, 197, 94, 0.14);
+            border: 1px solid rgba(34, 197, 94, 0.35);
+            padding: 2px 8px;
+            border-radius: 8px;
+            font-size: 0.78rem;
+            font-weight: 700;
             visibility: hidden;
             z-index: 2;
         }
 
+        #previous-expression {
+            width: 100%;
+            min-height: 24px;
+            text-align: right;
+            font-size: 1.05rem;
+            color: #9ca3af;
+            padding: 0 8px;
+            margin-bottom: 4px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
         #display {
             width: 100%;
-            height: 110px;
-            background: #2d2d2d;
+            height:120px;
+            background: transparent;
             border: none;
             outline: none;
-            border-radius: 14px;
-            color: #ffffff;
-            font-size: 3rem;
-            font-weight: 500;
+            color: #f8fafc;
+            font-size: 4.5rem;
+            font-weight: 300;
             text-align: right;
-            padding: 18px;
+            padding: 4px 8px;
             direction: ltr;
             overflow-x: auto;
             white-space: nowrap;
-            caret-color: #ff9f0a;
+            caret-color: #22c55e;
+        }
+
+        #display::placeholder {
+            color: #64748b;
         }
 
         #display::selection {
-            background: #ff9f0a;
-            color: #111111;
+            background: #22c55e;
+            color: #052e16;
         }
 
-        #display:focus {
-            box-shadow: 0 0 0 2px rgba(255, 159, 10, 0.35);
+        /* MIDDLE ACTION BAR (History Left, Delete Right) */
+        .action-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 6px 14px;
+            margin-bottom: 14px;
+            border-bottom: 1px solid rgba(0,255,100,.5);
         }
 
-        /*  BUTTONS */
+        .icon-btn {
+            background: transparent;
+            border: none;
+            color: #cbd5e1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6px 10px;
+            border-radius: 10px;
+            min-height: auto;
+            box-shadow: none;
+            transition: background 0.15s ease, transform 0.12s ease, color 0.15s ease;
+        }
 
+        .icon-btn:hover {
+            background: rgba(255, 255, 255, 0.06);
+            color: #23da66;
+        }
+
+        .icon-btn:active {
+            transform: scale(0.9);
+        }
+
+        /* BUTTONS GRID */
         .buttons {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 10px;
+            gap: 5px;
         }
 
-        button {
-            min-height: 58px;
-            padding: 12px 5px;
-            font-size: 1.2rem;
-            font-weight: bold;
-            border: none;
-            border-radius: 14px;
-            cursor: pointer;
-            transition: transform 0.12s ease;
-            background: #333333;
-            color: #ffffff;
-            user-select: none;
-            -webkit-tap-highlight-color: transparent;
+        /* 3D Glossy Dark Green Keycap Style */
+        .calc-btn{
+            min-height:82px;
+            border:none;
+            border-radius:22px;
+            color:#fff;
+            font-size:2rem;
+            background:
+            linear-gradient(
+                135deg,
+                #004d0c 0%,
+                #007a17 55%,
+                #003208 100%
+            );
+            box-shadow:
+                inset 2px 2px 6px rgba(255,255,255,.12),
+                inset -3px -3px 8px rgba(0,0,0,.45),
+                0 8px 15px rgba(0,0,0,.55);
+            transition:.15s;
         }
 
-        button:active {
-            transform: scale(0.93);
+        .calc-btn:hover {
+            filter: brightness(1.08);
         }
 
+        .calc-btn:active{
+            transform:
+            translateY(4px)
+            scale(.96);
+            box-shadow:
+                inset 0 4px 10px rgba(0,0,0,.55);
+        }
+        /* Memory Row Buttons (MRC, M+, M-, GT) */
         .memory-btn {
-            background: #2c3e50;
-            color: #00d2d3;
-            font-size: 0.95rem;
+            min-height: 44px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            border-radius: 16px;
+            color: #86efac;
+            background: linear-gradient(180deg, #17341c 0%, #0d2111 100%);
         }
 
+        /* Clear 'AC' Button */
+        .clear-btn{
+            background:
+            linear-gradient(
+                135deg,
+                #2cff57,
+                #00d42d
+            );
+            box-shadow:
+                inset 2px 2px 6px rgba(255,255,255,.35),
+                0 0 22px rgba(0,255,80,.4);
+        }
+
+        /* Operator & Equal Buttons (Also used for Bracket & % like the image) */
         .operator,
-        .equal {
-            background: #ff9f0a;
-            color: #ffffff;
+        .equal{
+            background:
+            linear-gradient(
+                135deg,
+                #18ff46 0%,
+                #00d82f 60%,
+                #00a922 100%
+            );
+            box-shadow:
+                inset 2px 2px 6px rgba(255,255,255,.3),
+                0 0 20px rgba(0,255,80,.35),
+                0 8px 18px rgba(0,0,0,.55);
+            color:white;
         }
 
-        .clear-btn {
-            background: #a5a5a5;
-            color: #000000;
+        .plus-minus-btn {
+            font-size: 1.25rem;
+            font-weight: 600;
         }
 
         /* HISTORY MODAL */
-
         .modal-overlay {
             position: fixed;
             inset: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0, 0, 0, 0.75);
+            background: rgba(0, 0, 0, 0.78);
+            backdrop-filter: blur(3px);
             display: flex;
             justify-content: center;
             align-items: center;
             opacity: 0;
             pointer-events: none;
             transition: opacity 0.25s ease;
-            z-index: 100;
+            z-index: 1200;
             padding: 20px;
         }
 
@@ -198,121 +346,137 @@
 
         .history-panel {
             width: 100%;
-            max-width: 380px;
+            max-width: 370px;
             max-height: 80vh;
-            background: #1e1e1e;
+            background: #16181c;
+            border: 1px solid #282c34;
             padding: 20px;
-            border-radius: 20px;
+            border-radius: 26px;
             display: flex;
             flex-direction: column;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.85);
         }
 
         .history-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 2px solid #2d2d2d;
-            padding-bottom: 10px;
-            margin-bottom: 15px;
+            border-bottom: 1px solid #262930;
+            padding-bottom: 12px;
+            margin-bottom: 14px;
         }
 
         .history-title {
-            color: #ff9f0a;
-            font-size: 1.2rem;
-            font-weight: bold;
+            color: #4ade80;
+            font-size: 1.15rem;
+            font-weight: 600;
         }
 
-        .close-btn {
+        .history-panel .close-btn {
             min-height: auto;
             background: transparent;
-            color: #a5a5a5;
-            font-size: 1.5rem;
-            padding: 0 5px;
+            border: none;
+            color: #9ca3af;
+            font-size: 1.6rem;
+            cursor: pointer;
+            padding: 0 6px;
         }
 
         .history-list {
             flex-grow: 1;
             overflow-y: auto;
             max-height: 300px;
-            padding-right: 5px;
+            padding-right: 4px;
+        }
+
+        .history-empty {
+            text-align: center;
+            color: #6b7280;
+            padding: 30px 0;
+            font-size: 0.95rem;
         }
 
         .history-item {
-            background: #2d2d2d;
-            padding: 10px;
-            border-radius: 8px;
+            background: #1f2228;
+            border: 1px solid #2a2e37;
+            padding: 10px 14px;
+            border-radius: 14px;
             margin-bottom: 10px;
             text-align: right;
             cursor: pointer;
+            transition: background 0.15s;
         }
 
-        .history-item:active {
-            background: #3a3a3a;
+        .history-item:hover {
+            background: #18361d;
+            border-color: #24572c;
         }
 
         .history-expr {
             font-size: 0.9rem;
-            color: #a5a5a5;
+            color: #9ca3af;
             word-break: break-all;
         }
 
         .history-res {
             font-size: 1.15rem;
-            color: #ffffff;
-            font-weight: bold;
+            color: #4ade80;
+            font-weight: 600;
             margin-top: 3px;
         }
 
         .clear-history-btn {
-            min-height: 45px;
-            background: #e74c3c;
+            min-height: 44px;
+            border: none;
+            border-radius: 14px;
+            background: #dc2626;
             color: #ffffff;
-            margin-top: 15px;
+            margin-top: 12px;
             font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        .clear-history-btn:hover {
+            background: #b91c1c;
         }
 
         /* SCROLLBAR */
-
         ::-webkit-scrollbar {
             width: 5px;
             height: 5px;
         }
 
         ::-webkit-scrollbar-thumb {
-            background: #444444;
+            background: #333842;
             border-radius: 10px;
         }
 
-        /*  MOBILE responsive */
-
+        /* MOBILE RESPONSIVE */
         @media (max-width: 420px) {
-
             body {
-                padding: 10px;
-                gap: 10px;
-            }
-
-            .calculator-header {
-                padding: 17px 12px;
-            }
-
-            .calculator-header h1 {
-                font-size: 1.5rem;
+                padding: 60px 10px 15px;
             }
 
             .calculator {
-                padding: 15px;
-                border-radius: 20px;
+                padding: 18px 14px 20px;
+                border-radius: 6px;
             }
 
             #display {
-                height: 100px;
-                font-size: 2.5rem;
+                height: 72px;
+                font-size: 2.6rem;
             }
 
-            button {
-                min-height: 55px;
+            .calc-btn {
+                min-height: 54px;
+                border-radius: 9px;
+            }
+
+            .memory-btn {
+                min-height: 42px;
+                border-radius: 9px;
             }
         }
     </style>
@@ -321,29 +485,32 @@
 <body>
 
     <!-- HEADER -->
-    <header class="calculator-header">
-        <h1>Pipilika Calculator</h1>
-        <p>Online Smart Calculator</p>
+    <header class="header">
+        <div class="logo">Pipilika calculator</div>
+        <button type="button" class="menu-btn" onclick="openMenu()" aria-label="Menu">
+            ☰
+        </button>
     </header>
+
+    <div class="overlay" id="overlay" onclick="closeMenu()"></div>
+
+    <nav class="side-menu" id="sideMenu">
+        <button type="button" class="close-btn" onclick="closeMenu()">×</button>
+        <ul>
+            <li><a href="#">Age</a></li>
+            <li><a href="#">Money</a></li>
+            <li><a href="#">Time</a></li>
+            <li><a href="#">Others</a></li>
+        </ul>
+    </nav>
 
     <!-- CALCULATOR -->
     <div class="calculator">
 
-        <div class="top-bar">
-            <button
-                type="button"
-                class="history-toggle-btn"
-                onclick="toggleHistory()">
-                📜 History
-            </button>
-        </div>
-
         <!-- DISPLAY -->
-
         <div class="display-container">
-
             <span id="memory-indicator">M</span>
-
+            <div id="previous-expression"></div>
             <input
                 type="text"
                 id="display"
@@ -356,116 +523,77 @@
             >
         </div>
 
-        <!-- BUTTONS -->
+        <!-- ACTION BAR (History Left & Delete Top-Right) -->
+        <div class="action-bar">
+            <button
+                type="button"
+                class="icon-btn"
+                onclick="toggleHistory()"
+                title="History"
+                aria-label="History">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <polyline points="12 7 12 12 15.5 14"></polyline>
+                </svg>
+            </button>
 
+            <button
+                type="button"
+                class="icon-btn"
+                onclick="deleteLast()"
+                title="Delete"
+                aria-label="Delete">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"></path>
+                    <line x1="18" y1="9" x2="12" y2="15"></line>
+                    <line x1="12" y1="9" x2="18" y2="15"></line>
+                </svg>
+            </button>
+        </div>
+
+        <!-- BUTTONS -->
         <div class="buttons">
 
-            <button
-                type="button"
-                class="memory-btn"
-                onclick="handleMRC()">
-                MRC
-            </button>
+            <!-- Row 1: Memory & Grand Total -->
+            <button type="button" class="calc-btn memory-btn" onclick="handleMRC()">MRC</button>
+            <button type="button" class="calc-btn memory-btn" onclick="handleMPlus()">M+</button>
+            <button type="button" class="calc-btn memory-btn" onclick="handleMMinus()">M-</button>
+            <button type="button" class="calc-btn memory-btn" onclick="handleGT()">GT</button>
 
-            <button
-                type="button"
-                class="memory-btn"
-                onclick="handleMPlus()">
-                M+
-            </button>
+            <!-- Row 2: C, (), %, ÷ -->
+            <button type="button" class="calc-btn clear-btn" onclick="clearDisplay()">AC</button>
+            <button type="button" class="calc-btn operator" onclick="handleBrackets()">()</button>
+            <button type="button" class="calc-btn operator" onclick="calculatePercentage()">%</button>
+            <button type="button" class="calc-btn operator" onclick="appendValue('/')">÷</button>
 
-            <button
-                type="button"
-                class="memory-btn"
-                onclick="handleMMinus()">
-                M-
-            </button>
+            <!-- Row 3: 7, 8, 9, × -->
+            <button type="button" class="calc-btn" onclick="appendValue('7')">7</button>
+            <button type="button" class="calc-btn" onclick="appendValue('8')">8</button>
+            <button type="button" class="calc-btn" onclick="appendValue('9')">9</button>
+            <button type="button" class="calc-btn operator" onclick="appendValue('*')">×</button>
 
-            <button
-                type="button"
-                class="memory-btn"
-                onclick="handleGT()">
-                GT
-            </button>
+            <!-- Row 4: 4, 5, 6, − -->
+            <button type="button" class="calc-btn" onclick="appendValue('4')">4</button>
+            <button type="button" class="calc-btn" onclick="appendValue('5')">5</button>
+            <button type="button" class="calc-btn" onclick="appendValue('6')">6</button>
+            <button type="button" class="calc-btn operator" onclick="appendValue('-')">−</button>
 
-            <button
-                type="button"
-                class="clear-btn"
-                onclick="clearDisplay()">
-                C
-            </button>
+            <!-- Row 5: 1, 2, 3, + -->
+            <button type="button" class="calc-btn" onclick="appendValue('1')">1</button>
+            <button type="button" class="calc-btn" onclick="appendValue('2')">2</button>
+            <button type="button" class="calc-btn" onclick="appendValue('3')">3</button>
+            <button type="button" class="calc-btn operator" onclick="appendValue('+')">+</button>
 
-            <button
-                type="button"
-                class="clear-btn"
-                onclick="deleteLast()">
-                DEL
-            </button>
-
-            <button
-                type="button"
-                class="operator"
-                onclick="calculatePercentage()">
-                %
-            </button>
-
-            <button
-                type="button"
-                class="operator"
-                onclick="appendValue('/')">
-                ÷
-            </button>
-
-            <button type="button" onclick="appendValue('7')">7</button>
-            <button type="button" onclick="appendValue('8')">8</button>
-            <button type="button" onclick="appendValue('9')">9</button>
-
-            <button
-                type="button"
-                class="operator"
-                onclick="appendValue('*')">
-                ×
-            </button>
-
-            <button type="button" onclick="appendValue('4')">4</button>
-            <button type="button" onclick="appendValue('5')">5</button>
-            <button type="button" onclick="appendValue('6')">6</button>
-
-            <button
-                type="button"
-                class="operator"
-                onclick="appendValue('-')">
-                −
-            </button>
-
-            <button type="button" onclick="appendValue('1')">1</button>
-            <button type="button" onclick="appendValue('2')">2</button>
-            <button type="button" onclick="appendValue('3')">3</button>
-
-            <button
-                type="button"
-                class="operator"
-                onclick="appendValue('+')">
-                +
-            </button>
-
-            <button type="button" onclick="appendValue('00')">00</button>
-            <button type="button" onclick="appendValue('0')">0</button>
-            <button type="button" onclick="appendValue('.')">.</button>
-
-            <button
-                type="button"
-                class="equal"
-                onclick="calculate()">
-                =
-            </button>
+            <!-- Row 6: +/-, 0, ., = -->
+            <button type="button" class="calc-btn plus-minus-btn" onclick="toggleSign()">+/-</button>
+            <button type="button" class="calc-btn" onclick="appendValue('0')">0</button>
+            <button type="button" class="calc-btn" onclick="appendValue('.')">.</button>
+            <button type="button" class="calc-btn equal" onclick="calculate()">=</button>
 
         </div>
     </div>
 
-
     <!-- HISTORY MODAL -->
-
     <div
         class="modal-overlay"
         id="history-modal"
@@ -473,58 +601,49 @@
 
         <div class="history-panel">
             <div class="history-header">
-
-                <span class="history-title">
-                    History
-                </span>
-
-                <button
-                    type="button"
-                    class="close-btn"
-                    onclick="toggleHistory()">
-                    &times;
-                </button>
-                
+                <span class="history-title">History</span>
+                <button type="button" class="close-btn" onclick="toggleHistory()">&times;</button>
             </div>
 
-            <div
-                class="history-list"
-                id="history-list">
+            <div class="history-list" id="history-list">
+                <div class="history-empty" id="history-empty">No calculation history yet</div>
             </div>
 
-            <button
-                type="button"
-                class="clear-history-btn"
-                onclick="clearHistory()">
-                clear history 
+            <button type="button" class="clear-history-btn" onclick="clearHistory()">
+                Clear History
             </button>
         </div>
     </div>
 
     <script>
+        /* Header Menu */
+        const sideMenu = document.getElementById('sideMenu');
+        const overlay = document.getElementById('overlay');
 
-        /*  ELEMENTS */
+        function openMenu() {
+            sideMenu.classList.add('active');
+            overlay.classList.add('active');
+        }
 
-        const display =
-            document.getElementById('display');
+        function closeMenu() {
+            sideMenu.classList.remove('active');
+            overlay.classList.remove('active');
+        }
 
-        const memoryIndicator =
-            document.getElementById('memory-indicator');
+        /* ELEMENTS */
+        const display = document.getElementById('display');
+        const prevExpression = document.getElementById('previous-expression');
+        const memoryIndicator = document.getElementById('memory-indicator');
+        const historyList = document.getElementById('history-list');
+        const historyModal = document.getElementById('history-modal');
 
-        const historyList =
-            document.getElementById('history-list');
-
-        const historyModal =
-            document.getElementById('history-modal');
-
-        /*  VARIABLES */
-
+        /* VARIABLES */
         let memoryValue = 0;
         let grandTotal = 0;
         let mrcClickCount = 0;
         let isEvaluated = false;
 
-        /*  HISTORY */
+        /* HISTORY MODAL */
         function toggleHistory() {
             historyModal.classList.toggle('active');
         }
@@ -535,311 +654,342 @@
             }
         }
 
-        /*  DISPLAY SCROLL */
-
+        /* DISPLAY SCROLL */
         function scrollDisplayToCursor() {
             requestAnimationFrame(() => {
                 const length = display.value.length;
-
                 const cursor = display.selectionStart ?? length;
 
                 if (cursor >= length) {
-                    display.scrollLeft =
-                        display.scrollWidth;
-
+                    display.scrollLeft = display.scrollWidth;
                 } else {
-                    const ratio =
-                        cursor / Math.max(length, 1);
-
-                    display.scrollLeft =
-                        Math.max(
-                            0,
-                            display.scrollWidth * ratio -
-                            display.clientWidth / 2
-                        );
+                    const ratio = cursor / Math.max(length, 1);
+                    display.scrollLeft = Math.max(
+                        0,
+                        display.scrollWidth * ratio - display.clientWidth / 2
+                    );
                 }
             });
         }
 
-
-        /*  APPEND VALUE */
-
+        /* APPEND VALUE */
         function appendValue(value) {
+            if (display.value === 'Error') {
+                display.value = '';
+                prevExpression.textContent = '';
+                isEvaluated = false;
+            }
 
-    if (display.value === 'Error') {
-        display.value = '';
-        isEvaluated = false;
-    }
+            if (isEvaluated) {
+                if (/^[0-9.]$/.test(value)) {
+                    display.value = '';
+                    prevExpression.textContent = '';
+                }
+                isEvaluated = false;
+            }
 
-    /* Result দেখানোর পর */
+            const operators = ['+', '-', '*', '/'];
+            const currentText = display.value;
 
-    if (isEvaluated) {
+            /* Operator handling */
+            if (operators.includes(value)) {
+                if (currentText === '' && value !== '-') {
+                    return;
+                }
 
-        if (
-            /^[0-9.]$/.test(value) ||
-            value === '00'
-        ) {
-            display.value = '';
-        }
+                const lastChar = currentText.slice(-1);
 
-        isEvaluated = false;
-    }
+                /* '(' এর ঠিক পরে '-' ছাড়া অন্য অপারেটর বসবে না */
+                if (lastChar === '(' && value !== '-') {
+                    return;
+                }
 
-    const operators = ['+', '-', '*', '/'];
+                if (operators.includes(lastChar)) {
+                    // Keep a minus after an operator so negative operands such
+                    // as 2*-3 remain valid expressions.
+                    if (value === '-' && lastChar !== '-') {
+                        // Continue with the normal insertion below.
+                    } else {
+                        display.value = currentText.slice(0, -1) + value;
+                        display.focus();
+                        display.setSelectionRange(display.value.length, display.value.length);
+                        scrollDisplayToCursor();
+                        return;
+                    }
+                }
+            }
 
-    const currentText = display.value;
+            /* Decimal handling */
+            if (value === '.') {
+                const matches = currentText.match(/[^+\-*/()]+$/g);
+                const currentNumber = matches ? matches[0] : '';
 
-    /* Operator handling */
+                if (currentNumber.includes('.')) {
+                    return;
+                }
 
-    if (operators.includes(value)) {
+                const lastChar = currentText.slice(-1);
 
-        /* খালি ডিসপ্লেতে শুধুমাত্র - বসবে */
+                if (currentText === '' || operators.includes(lastChar) || lastChar === '(') {
+                    display.value += '0.';
+                    display.focus();
+                    display.setSelectionRange(display.value.length, display.value.length);
+                    scrollDisplayToCursor();
+                    return;
+                }
+            }
 
-        if (
-            currentText === '' &&
-            value !== '-'
-        ) {
-            return;
-        }
+            /* ')' এর পরে সরাসরি সংখ্যা লিখলে অটো '*' যুক্ত করা */
+            const lastCharBeforeInsert = currentText.slice(-1);
+            if (lastCharBeforeInsert === ')' && /^[0-9]$/.test(value)) {
+                value = '*' + value;
+            }
 
-        const lastChar =
-            currentText.slice(-1);
+            /* Normal append */
+            const start = display.selectionStart ?? display.value.length;
+            const end = display.selectionEnd ?? display.value.length;
 
-        /* আগের অপারেটর রিপ্লেস */
+            const before = display.value.slice(0, start);
+            const after = display.value.slice(end);
 
-        if (
-            operators.includes(lastChar)
-        ) {
+            display.value = before + value + after;
 
-            display.value =
-                currentText.slice(0, -1) +
-                value;
-
+            const newPosition = start + value.length;
             display.focus();
-
-            display.setSelectionRange(
-                display.value.length,
-                display.value.length
-            );
-
+            display.setSelectionRange(newPosition, newPosition);
             scrollDisplayToCursor();
-
-            return;
-        }
-    }
-
-    /* Decimal handling */
-
-    if (value === '.') {
-
-        const matches =
-            currentText.match(
-                /[^+\-*/]+$/g
-            );
-
-        const currentNumber =
-            matches ?
-            matches[0] :
-            '';
-
-        /* একই সংখ্যায় দ্বিতীয় ডট নিষিদ্ধ */
-
-        if (
-            currentNumber.includes('.')
-        ) {
-            return;
+            mrcClickCount = 0;
         }
 
-        /* + এর পরে . দিলে 0. */
+        /* SMART BRACKETS () */
+        function handleBrackets() {
+            if (display.value === 'Error') {
+                display.value = '(';
+                prevExpression.textContent = '';
+                isEvaluated = false;
+                display.focus();
+                return;
+            }
 
-        const lastChar =
-            currentText.slice(-1);
+            if (isEvaluated) {
+                display.value = '(';
+                prevExpression.textContent = '';
+                isEvaluated = false;
+                display.focus();
+                return;
+            }
 
-        if (
-            currentText === '' ||
-            operators.includes(lastChar)
-        ) {
+            const expr = display.value;
+            const openCount = (expr.match(/\(/g) || []).length;
+            const closeCount = (expr.match(/\)/g) || []).length;
+            const lastChar = expr.slice(-1);
 
-            display.value += '0.';
+            let toInsert = '(';
 
+            if (
+                openCount > closeCount &&
+                expr !== '' &&
+                (/[0-9)]/.test(lastChar))
+            ) {
+                toInsert = ')';
+            } else if (expr !== '' && /[0-9)]/.test(lastChar)) {
+                toInsert = '*(';
+            }
+
+            const start = display.selectionStart ?? display.value.length;
+            const end = display.selectionEnd ?? display.value.length;
+
+            display.value = display.value.slice(0, start) + toInsert + display.value.slice(end);
+
+            const newPos = start + toInsert.length;
             display.focus();
-
-            display.setSelectionRange(
-                display.value.length,
-                display.value.length
-            );
-
+            display.setSelectionRange(newPos, newPos);
             scrollDisplayToCursor();
-
-            return;
+            mrcClickCount = 0;
         }
-    }
 
-    /* 00 handling */
+        /* TOGGLE SIGN (+/-) */
+        function toggleSign() {
+            if (display.value === 'Error' || display.value === '') {
+                display.value = '-';
+                isEvaluated = false;
+                display.focus();
+                return;
+            }
 
-    if (
-        value === '00' &&
-        currentText === ''
-    ) {
+            let expr = display.value;
 
-        display.value = '0';
-        return;
-    }
+            if (/^-?\d+(\.\d+)?$/.test(expr)) {
+                display.value = expr.startsWith('-') ? expr.slice(1) : '-' + expr;
+                isEvaluated = false;
+                display.focus();
+                scrollDisplayToCursor();
+                return;
+            }
 
-    /* Normal append */
+            const negWrappedMatch = expr.match(/\(-(\d+(\.\d+)?)\)$/);
+            if (negWrappedMatch) {
+                display.value = expr.slice(0, -negWrappedMatch[0].length) + negWrappedMatch[1];
+            } else {
+                const lastNumMatch = expr.match(/(\d+(\.\d+)?)$/);
+                if (lastNumMatch) {
+                    const num = lastNumMatch[1];
+                    display.value = expr.slice(0, -num.length) + '(-' + num + ')';
+                }
+            }
 
-    const start =
-        display.selectionStart ??
-        display.value.length;
+            isEvaluated = false;
+            display.focus();
+            scrollDisplayToCursor();
+            mrcClickCount = 0;
+        }
 
-    const end =
-        display.selectionEnd ??
-        display.value.length;
-
-    const before =
-        display.value.slice(0, start);
-
-    const after =
-        display.value.slice(end);
-
-    display.value =
-        before + value + after;
-
-    const newPosition =
-        start + value.length;
-
-    display.focus();
-
-    display.setSelectionRange(
-        newPosition,
-        newPosition
-    );
-
-    scrollDisplayToCursor();
-
-    mrcClickCount = 0;
-}
-
-
-
-        /* =========================
-           CLEAR
-        ========================== */
-
+        /* CLEAR */
         function clearDisplay() {
             display.value = '';
+            prevExpression.textContent = '';
             isEvaluated = false;
             mrcClickCount = 0;
             display.focus();
         }
 
-        /*  Delete */
-
+        /* DELETE */
         function deleteLast() {
             if (display.value === 'Error') {
                 clearDisplay();
                 return;
             }
 
-
-            const start =
-                display.selectionStart ??
-                display.value.length;
-            const end =
-                display.selectionEnd ??
-                display.value.length;
+            const start = display.selectionStart ?? display.value.length;
+            const end = display.selectionEnd ?? display.value.length;
 
             if (start !== end) {
-                display.value =
-                    display.value.slice(0, start) +
-                   display.value.slice(end);
+                display.value = display.value.slice(0, start) + display.value.slice(end);
                 display.focus();
-                display.setSelectionRange(
-                    start,
-                    start
-                );
-            }
-
-            else if (start > 0) {
-                display.value =
-                    display.value.slice(0, start - 1) +
-                    display.value.slice(start);
-
+                display.setSelectionRange(start, start);
+            } else if (start > 0) {
+                display.value = display.value.slice(0, start - 1) + display.value.slice(start);
                 display.focus();
-                display.setSelectionRange(
-                    start - 1,
-                    start - 1
-                );
+                display.setSelectionRange(start - 1, start - 1);
             }
 
             scrollDisplayToCursor();
             mrcClickCount = 0;
         }
 
-
         /* SAFE CALCULATION */
-
         function safeEval(expression) {
             if (!expression) {
                 return 'Error';
             }
 
-            if (
-                /[^0-9+\-*/.()\s]/.test(expression)
-            ) {
+            const tokens = expression.match(
+                /(?:\d+(?:\.\d*)?|\.\d+)|[()+\-*/]/g
+            ) || [];
+            const cleanedExpression = expression.replace(/\s/g, '');
+
+            if (tokens.join('') !== cleanedExpression) {
                 return 'Error';
             }
 
             try {
+                let position = 0;
 
-                const result =
-                    Function(
-                        '"use strict"; return (' +
-                        expression +
-                        ')'
-                    )();
+                function peek() {
+                    return tokens[position];
+                }
 
-                if (
-                    typeof result !== 'number' ||
-                    !Number.isFinite(result)
-                ) {
+                function parseExpression() {
+                    let value = parseTerm();
+
+                    while (peek() === '+' || peek() === '-') {
+                        const operator = tokens[position++];
+                        const right = parseTerm();
+                        value = operator === '+' ? value + right : value - right;
+                    }
+
+                    return value;
+                }
+
+                function parseTerm() {
+                    let value = parseFactor();
+
+                    while (peek() === '*' || peek() === '/') {
+                        const operator = tokens[position++];
+                        const right = parseFactor();
+
+                        if (operator === '/') {
+                            if (right === 0) {
+                                throw Error('Division by zero');
+                            }
+                            value /= right;
+                        } else {
+                            value *= right;
+                        }
+                    }
+
+                    return value;
+                }
+
+                function parseFactor() {
+                    const token = tokens[position++];
+
+                    if (token === '+') return parseFactor();
+                    if (token === '-') return -parseFactor();
+
+                    if (token === '(') {
+                        const value = parseExpression();
+                        if (tokens[position++] !== ')') {
+                            throw Error('Missing bracket');
+                        }
+                        return value;
+                    }
+
+                    if (/^(?:\d|\.)/.test(token || '')) {
+                        return Number(token);
+                    }
+
+                    throw Error('Invalid expression');
+                }
+
+                const result = parseExpression();
+
+                if (position !== tokens.length) {
+                    throw Error('Invalid expression');
+                }
+
+                if (typeof result !== 'number' || !Number.isFinite(result)) {
                     return 'Error';
                 }
 
                 return result;
-            }
-            catch (error) {
+            } catch (error) {
                 return 'Error';
             }
         }
 
-
-        /*  ROUND NUMBER */
-        
+        /* ROUND NUMBER */
         function roundResult(number) {
-            return Number(
-                Math.round(number + 'e8') + 'e-8'
-            );
+            return Number(Math.round(number + 'e8') + 'e-8');
         }
 
-
-        /*   CALCULATE */
-
+        /* CALCULATE */
         function calculate() {
-            const expression =
-                display.value.trim();
+            const expression = display.value.trim();
+            let cleanExpression = expression.replace(/[+\-*/]+$/, '');
 
-
-            if (
-                expression === '' ||
-                expression === 'Error'
-            ) {
-
+            if (cleanExpression === '' || expression === '' || expression === 'Error') {
                 return;
-
             }
-            const result =
-                safeEval(expression);
+
+            /* অসমাপ্ত খোলা ব্র্যাকেট থাকলে স্বয়ংক্রিয়ভাবে ক্লোজ করা */
+            const openCount = (cleanExpression.match(/\(/g) || []).length;
+            const closeCount = (cleanExpression.match(/\)/g) || []).length;
+            if (openCount > closeCount) {
+                cleanExpression += ')'.repeat(openCount - closeCount);
+            }
+
+            const result = safeEval(cleanExpression);
 
             if (result === 'Error') {
                 display.value = 'Error';
@@ -847,206 +997,126 @@
                 return;
             }
 
-            const finalResult =
-                roundResult(result);
+            const finalResult = roundResult(result);
 
-            addHistoryItem(
-                expression,
-                finalResult
-            );
+            prevExpression.textContent = cleanExpression
+                .replaceAll('*', '×')
+                .replaceAll('/', '÷');
 
-            display.value =
-                String(finalResult);
-            grandTotal +=
-                Number(finalResult);
+            addHistoryItem(cleanExpression, finalResult);
+
+            display.value = String(finalResult);
+            grandTotal += Number(finalResult);
             isEvaluated = true;
             display.focus();
-            display.setSelectionRange(
-                display.value.length,
-                display.value.length
-            );
+            display.setSelectionRange(display.value.length, display.value.length);
 
             scrollDisplayToCursor();
             mrcClickCount = 0;
         }
 
-
-        /*  PERCENTAGE */
-
+        /* PERCENTAGE */
         function calculatePercentage() {
-            if (
-                display.value === '' ||
-                display.value === 'Error'
-            ) {
+            if (display.value === '' || display.value === 'Error') {
                 return;
             }
 
-            const expression =
-                display.value;
-
-            const currentValue =
-                safeEval(expression);
-
+            const expression = display.value;
+            const currentValue = safeEval(expression);
 
             if (currentValue === 'Error') {
                 display.value = 'Error';
-
                 return;
             }
-            const result =
-                roundResult(
-                    currentValue / 100
-                );
-            addHistoryItem(
-                expression + '%',
-                result
-            );
-            display.value =
-                String(result);
+
+            const result = roundResult(currentValue / 100);
+            prevExpression.textContent = expression + '%';
+            addHistoryItem(expression + '%', result);
+
+            display.value = String(result);
             isEvaluated = true;
             display.focus();
-            display.setSelectionRange(
-                display.value.length,
-                display.value.length
-            );
+            display.setSelectionRange(display.value.length, display.value.length);
             scrollDisplayToCursor();
             mrcClickCount = 0;
         }
 
+        /* HISTORY ITEM */
+        function addHistoryItem(expression, result) {
+            const emptyMsg = document.getElementById('history-empty');
+            if (emptyMsg) {
+                emptyMsg.remove();
+            }
 
-        /*  HISTORY ITEM */
+            const item = document.createElement('div');
+            item.className = 'history-item';
 
-        function addHistoryItem(
-            expression,
-            result
-        ) {
+            const exprElement = document.createElement('div');
+            exprElement.className = 'history-expr';
+            exprElement.textContent = expression
+                .replaceAll('*', '×')
+                .replaceAll('/', '÷');
 
-            const item =
-                document.createElement('div');
+            const resultElement = document.createElement('div');
+            resultElement.className = 'history-res';
+            resultElement.textContent = '= ' + result;
 
+            item.appendChild(exprElement);
+            item.appendChild(resultElement);
 
-            item.className =
-                'history-item';
+            item.addEventListener('click', function () {
+                display.value = String(result);
+                prevExpression.textContent = exprElement.textContent;
+                isEvaluated = true;
+                toggleHistory();
+                display.focus();
+                display.setSelectionRange(display.value.length, display.value.length);
+            });
 
-
-            const exprElement =
-                document.createElement('div');
-
-            exprElement.className =
-                'history-expr';
-
-            exprElement.textContent =
-                expression
-                    .replaceAll('*', '×')
-                    .replaceAll('/', '÷');
-
-            const resultElement =
-                document.createElement('div');
-
-            resultElement.className =
-                'history-res';
-
-            resultElement.textContent =
-                '= ' + result;
-
-            item.appendChild(
-                exprElement
-            );
-
-            item.appendChild(
-                resultElement
-            );
-
-            item.addEventListener(
-                'click',
-                function() {
-
-                    display.value =
-                        String(result);
-
-                    isEvaluated = true;
-
-                    toggleHistory();
-
-                    display.focus();
-
-                    display.setSelectionRange(
-                        display.value.length,
-                        display.value.length
-                    );
-                }
-            );
             historyList.prepend(item);
         }
 
-        /*  CLEAR HISTORY */
-
+        /* CLEAR HISTORY */
         function clearHistory() {
-            historyList.innerHTML = '';
+            historyList.innerHTML = '<div class="history-empty" id="history-empty">No calculation history yet</div>';
         }
 
-
-        /*  MEMORY M+ */
-
+        /* MEMORY M+ */
         function handleMPlus() {
-            const value =
-                safeEval(display.value);
-
-            if (
-                value !== 'Error' &&
-                Number.isFinite(value)
-            ) {
-                memoryValue +=
-                    Number(value);
+            const value = safeEval(display.value);
+            if (value !== 'Error' && Number.isFinite(value)) {
+                memoryValue += Number(value);
                 updateMemoryIndicator();
-            }
-
-            else {
+            } else {
                 display.value = 'Error';
             }
             mrcClickCount = 0;
         }
 
-        /*  MEMORY M- */
-
+        /* MEMORY M- */
         function handleMMinus() {
-            const value =
-                safeEval(display.value);
-
-            if (
-                value !== 'Error' &&
-                Number.isFinite(value)
-            ) {
-                memoryValue -=
-                    Number(value);
+            const value = safeEval(display.value);
+            if (value !== 'Error' && Number.isFinite(value)) {
+                memoryValue -= Number(value);
                 updateMemoryIndicator();
-            }
-
-            else {
+            } else {
                 display.value = 'Error';
             }
             mrcClickCount = 0;
         }
 
-        /*  MEMORY MRC */
-
+        /* MEMORY MRC */
         function handleMRC() {
             mrcClickCount++;
             if (mrcClickCount === 1) {
-                display.value =
-                    String(memoryValue);
+                display.value = String(memoryValue);
                 isEvaluated = true;
                 display.focus();
-                display.setSelectionRange(
-                    display.value.length,
-                    display.value.length
-                );
-            }
-
-
-            else {
+                display.setSelectionRange(display.value.length, display.value.length);
+            } else {
                 memoryValue = 0;
                 display.value = '';
+                prevExpression.textContent = '';
                 isEvaluated = false;
                 updateMemoryIndicator();
                 mrcClickCount = 0;
@@ -1054,116 +1124,82 @@
             }
         }
 
-
-        /*  GRAND TOTAL */
-
+        /* GRAND TOTAL */
         function handleGT() {
-            display.value =
-                String(roundResult(grandTotal));
+            prevExpression.textContent = 'GT';
+            display.value = String(roundResult(grandTotal));
             isEvaluated = true;
             display.focus();
-            display.setSelectionRange(
-                display.value.length,
-                display.value.length
-            );
+            display.setSelectionRange(display.value.length, display.value.length);
             scrollDisplayToCursor();
             mrcClickCount = 0;
         }
 
-
-        /*  MEMORY INDICATOR  */
-
+        /* MEMORY INDICATOR */
         function updateMemoryIndicator() {
             if (memoryValue !== 0) {
-                memoryIndicator.style.visibility =
-                    'visible';
-            }
-
-            else {
-                memoryIndicator.style.visibility =
-                    'hidden';
+                memoryIndicator.style.visibility = 'visible';
+            } else {
+                memoryIndicator.style.visibility = 'hidden';
             }
         }
-        /* KEYBOARD */
-        document.addEventListener(
-            'keydown',
-            function(event) {
-                const key =
-                    event.key;
 
-                /* Number */
-                if (/^[0-9]$/.test(key)) {
-                    event.preventDefault();
-                    appendValue(key);
-                    return;
-                }
+        /* KEYBOARD SUPPORT */
+        document.addEventListener('keydown', function (event) {
+            const key = event.key;
 
-
-                /* Operators */
-                if (
-                    ['+', '-', '*', '/'].includes(key)
-                ) {
-                    event.preventDefault();
-                    appendValue(key);
-                    return;
-                }
-
-                /* Decimal */
-                if (key === '.') {
-                    event.preventDefault();
-                    appendValue('.');
-                    return;
-                }
-
-
-                /* Calculate */
-                if (
-                    key === 'Enter' ||
-                    key === '='
-                ) {
-                    event.preventDefault();
-                    calculate();
-                    return;
-                }
-
-                /* Backspace */
-                if (key === 'Backspace') {
-                    event.preventDefault();
-                    deleteLast();
-                    return;
-                }
-
-                /* Delete */
-                if (key === 'Delete') {
-                    event.preventDefault();
-                    deleteLast();
-                    return;
-                }
-
-                /* Escape */
-                if (key === 'Escape') {
-                    event.preventDefault();
-                    clearDisplay();
-                    return;
-                }
-
-                /* Percentage */
-                if (key === '%') {
-                    event.preventDefault();
-                    calculatePercentage();
-
-                }
+            if (/^[0-9]$/.test(key)) {
+                event.preventDefault();
+                appendValue(key);
+                return;
             }
-        );
 
+            if (['+', '-', '*', '/'].includes(key)) {
+                event.preventDefault();
+                appendValue(key);
+                return;
+            }
+
+            if (key === '(' || key === ')') {
+                event.preventDefault();
+                appendValue(key);
+                return;
+            }
+
+            if (key === '.') {
+                event.preventDefault();
+                appendValue('.');
+                return;
+            }
+
+            if (key === 'Enter' || key === '=') {
+                event.preventDefault();
+                calculate();
+                return;
+            }
+
+            if (key === 'Backspace' || key === 'Delete') {
+                event.preventDefault();
+                deleteLast();
+                return;
+            }
+
+            if (key === 'Escape') {
+                event.preventDefault();
+                clearDisplay();
+                return;
+            }
+
+            if (key === '%') {
+                event.preventDefault();
+                calculatePercentage();
+            }
+        });
 
         /* INITIAL FOCUS */
-        display.addEventListener(
-            'focus',
-            function() {
-                scrollDisplayToCursor();
-            }
-        );
+        display.addEventListener('focus', function () {
+            scrollDisplayToCursor();
+        });
     </script>
 
 </body>
